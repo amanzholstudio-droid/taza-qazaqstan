@@ -1,0 +1,16 @@
+<!DOCTYPE html><html lang="kk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Еріктілік — жүректен шыққан ізгілік</title>
+<style>html,body{margin:0;height:100%;background:#000;overflow:hidden;font-family:sans-serif}#s{width:100vw;height:100vh;object-fit:contain;display:block;cursor:pointer}
+#bar{position:fixed;bottom:10px;right:14px;color:#fff;opacity:.55;font-size:14px;display:flex;gap:8px;align-items:center}
+button{background:rgba(255,255,255,.15);color:#fff;border:0;border-radius:6px;padding:6px 12px;font-size:16px;cursor:pointer}</style></head><body>
+<img id="s" alt="slide">
+<div id="bar"><button onclick="go(-1)">◀</button><span id="n"></span><button onclick="go(1)">▶</button><button onclick="fs()">⛶</button></div>
+<script>
+var N=9,i=1,img=document.getElementById('s');
+for(var k=1;k<=N;k++){new Image().src='s-'+k+'.jpg';}
+function show(){img.src='s-'+i+'.jpg';document.getElementById('n').textContent=i+' / '+N;}
+function go(d){i=Math.min(N,Math.max(1,i+d));show();}
+function fs(){var e=document.documentElement;(e.requestFullscreen||e.webkitRequestFullscreen).call(e);}
+img.onclick=function(){go(1)};
+document.onkeydown=function(e){if(['ArrowRight','PageDown',' ','Enter'].indexOf(e.key)>=0)go(1);if(['ArrowLeft','PageUp','Backspace'].indexOf(e.key)>=0)go(-1);if(e.key=='f')fs();};
+show();
+</script></body></html>
